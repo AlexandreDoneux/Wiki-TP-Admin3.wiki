@@ -43,14 +43,14 @@ La mise en place ce fait de manière assez classique au début. Vous devez défi
 Après l'installation et le rebooté vous devriez voir un écran ressemblant à : 
 
 ---
-❗*Problème rencontré* : la place que j'avais alloué pour l'hyperviseur ESXi (140 Go) avait été partitionné avec une partition VMFSL beaucoup trop grande. Le datastore (VMFS) créé de base faisait à peine 13 Go et je ne pouvait pas utiliser la place prise par la partition VMFSL pour en créer des nouveaux. J'étais dans une situation similaire à celle-ci : 
+❗*__Problème rencontré__* : la place que j'avais alloué pour l'hyperviseur ESXi (140 Go) avait été partitionné avec une partition VMFSL beaucoup trop grande. Le datastore (VMFS) créé de base faisait à peine 13 Go et je ne pouvait pas utiliser la place prise par la partition VMFSL pour en créer des nouveaux. J'étais dans une situation similaire à celle-ci : 
 
 ![pastedImage_0](https://user-images.githubusercontent.com/94830560/193942205-252719e5-e3f8-42c1-9d36-f2f623ae49fd.png)
 
 [*****]
 
 
-*Solution* : Pour modifier la taille de la partition VMFSL créée au boot de ESXi on va interroger le boot initial et modifier le paramètre systemMediaSize en tapant ``systemMediaSize=min``. Cela forcera ESXi à créer la partition VMFSL avec une taille de 32 Go.
+*__Solution__* : Pour modifier la taille de la partition VMFSL créée au boot de ESXi on va interroger le boot initial et modifier le paramètre systemMediaSize en tapant ``systemMediaSize=min``. Cela forcera ESXi à créer la partition VMFSL avec une taille de 32 Go.
 
 ---
 
