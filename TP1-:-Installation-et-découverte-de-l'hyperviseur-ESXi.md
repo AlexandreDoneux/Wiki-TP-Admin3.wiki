@@ -17,7 +17,7 @@ réalisé par : _Alexandre Doneux, 4 Octobre 2022_
 
 Ce TP avait pour but de nous initier à l'hyperviseur ESXi, appartenant à la suite vsphere développé par VMware. Comprenons d'abord ce qu'est un hyperviseur.
 
-> Un hyperviseur est un outil de virtualisation qui permet à plusieurs systèmes d'exploitation (OS) de fonctionner simultanément sur une même machine physique. [1]
+> Un hyperviseur est un outil de virtualisation qui permet à plusieurs systèmes d'exploitation (OS) de fonctionner simultanément sur une même machine physique. [****]
 
 Il existe deux types d'hyperviseurs : 
 - type 1 (bare metal) : caractérisé par le fait qu'il est directement installé sur la couche hardware de la machine hôte. Il perds directement le contrôle du matériel.
@@ -42,6 +42,18 @@ La mise en place ce fait de manière assez classique au début. Vous devez défi
 
 Après l'installation et le rebooté vous devriez voir un écran ressemblant à : 
 
+---
+❗*Problème rencontré* : la place que j'avais alloué pour l'hyperviseur ESXi (140 Go) avait été partitionné avec une partition VMFSL beaucoup trop grande. Le datastore (VMFS) créé de base faisait à peine 13 Go et je ne pouvait pas utiliser la place prise par la partition VMFSL pour en créer des nouveaux. J'étais dans une situation similaire à celle-ci : 
+
+![pastedImage_0](https://user-images.githubusercontent.com/94830560/193942205-252719e5-e3f8-42c1-9d36-f2f623ae49fd.png)
+
+[*****]
+
+
+*Solution* : Pour modifier la taille de la partition VMFSL créée au boot de ESXi on va interroger le boot initial et modifier le paramètre systemMediaSize en tapant ``systemMediaSize=min``. Cela forcera ESXi à créer la partition VMFSL avec une taille de 32 Go.
+
+---
+
 [IMAGE ECRAN VM]
 
 En tapant l'adresse IP donnée dans un navigateur web vous aurez accès au client web permettant de piloter l'hyperviseur. Nous verrons cela au prochain point.
@@ -51,6 +63,9 @@ En pressant ``F12`` vous pouvez redémarrer ou éteindre l'hyperviseur. Avec ``F
 [IMAGE F2]
 
 ## 3. Le client web ESXi
+Vous pouvez accéder au client ESXi depuis votre navigateur web en tapant l'IP affichée sur votre hyperviseur de type 2. C'est d'ailleurs la seule manière d'y accéder avec la version gratuite d'essai. Connectez-vous en utilisateur root avec le mot de passe que vous avez configuré plus tôt et vous accéderez au panel de contrôle.
+
+
 
 ## 4. Réseau voulu
 
