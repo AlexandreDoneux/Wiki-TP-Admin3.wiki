@@ -44,6 +44,15 @@ Après l'installation et le rebooté vous devriez voir un écran ressemblant à 
 
 <img width="1025" alt="Capture d’écran 2022-10-05 à 00 39 20" src="https://user-images.githubusercontent.com/94830560/193943871-2c182701-6900-4ea5-a3cc-a585bca252f8.png">
 
+
+
+En tapant l'adresse IP donnée dans un navigateur web vous aurez accès au client web permettant de piloter l'hyperviseur. Nous verrons cela au prochain point.
+
+En pressant ``F12`` vous pouvez redémarrer ou éteindre l'hyperviseur. Avec ``F2`` vous avez accès à la configuration réseau de l'hyperviseur, aux logs, aux outils de troubleshooting et d'autres configurations diverses.
+
+<img width="1021" alt="Capture d’écran 2022-10-05 à 00 40 03" src="https://user-images.githubusercontent.com/94830560/193943905-71383e98-695f-4b4a-9020-b8ccb7fbd700.png">
+
+
 ---
 ❗ *__Problème rencontré__* : la place que j'avais alloué pour l'hyperviseur ESXi (140 Go) avait été partitionné avec une partition VMFSL beaucoup trop grande. Le datastore (VMFS) créé de base faisait à peine 13 Go et je ne pouvait pas utiliser la place prise par la partition VMFSL pour en créer des nouveaux. J'étais dans une situation similaire à celle-ci : 
 
@@ -56,19 +65,14 @@ Après l'installation et le rebooté vous devriez voir un écran ressemblant à 
 
 ---
 
-
-En tapant l'adresse IP donnée dans un navigateur web vous aurez accès au client web permettant de piloter l'hyperviseur. Nous verrons cela au prochain point.
-
-En pressant ``F12`` vous pouvez redémarrer ou éteindre l'hyperviseur. Avec ``F2`` vous avez accès à la configuration réseau de l'hyperviseur, aux logs, aux outils de troubleshooting et d'autres configurations diverses.
-
-<img width="1021" alt="Capture d’écran 2022-10-05 à 00 40 03" src="https://user-images.githubusercontent.com/94830560/193943905-71383e98-695f-4b4a-9020-b8ccb7fbd700.png">
-
-
-
 ## 3. Le client web ESXi
 Vous pouvez accéder au client ESXi depuis votre navigateur web en tapant l'IP affichée sur votre hyperviseur de type 2. C'est d'ailleurs la seule manière d'y accéder avec la version gratuite d'essai. Connectez-vous en utilisateur root avec le mot de passe que vous avez configuré plus tôt et vous accéderez au panel de contrôle.
 
+<img width="1277" alt="Capture d’écran 2022-10-05 à 00 42 30" src="https://user-images.githubusercontent.com/94830560/193944042-1631fbdc-05fc-4c0e-ba79-76da7111ec39.png">
 
+<img width="1274" alt="Capture d’écran 2022-10-05 à 00 43 07" src="https://user-images.githubusercontent.com/94830560/193944096-6d2d948b-38fd-4b19-902c-28d06e8e1a19.png">
+
+Vous pouvez y voir l'ensemble des informations concernant votre hôte (hyperviseur ESXi) ainsi que des menus pour gérer les machines virtuelles, les datastores (stockages persistants de données) et les réseaux permettant la communication entre les différentes VM.
 
 ## 4. Réseau voulu
 
