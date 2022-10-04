@@ -42,8 +42,10 @@ La mise en place ce fait de manière assez classique au début. Vous devez défi
 
 Après l'installation et le rebooté vous devriez voir un écran ressemblant à : 
 
+<img width="1025" alt="Capture d’écran 2022-10-05 à 00 39 20" src="https://user-images.githubusercontent.com/94830560/193943871-2c182701-6900-4ea5-a3cc-a585bca252f8.png">
+
 ---
-❗*__Problème rencontré__* : la place que j'avais alloué pour l'hyperviseur ESXi (140 Go) avait été partitionné avec une partition VMFSL beaucoup trop grande. Le datastore (VMFS) créé de base faisait à peine 13 Go et je ne pouvait pas utiliser la place prise par la partition VMFSL pour en créer des nouveaux. J'étais dans une situation similaire à celle-ci : 
+❗ *__Problème rencontré__* : la place que j'avais alloué pour l'hyperviseur ESXi (140 Go) avait été partitionné avec une partition VMFSL beaucoup trop grande. Le datastore (VMFS) créé de base faisait à peine 13 Go et je ne pouvait pas utiliser la place prise par la partition VMFSL pour en créer des nouveaux. J'étais dans une situation similaire à celle-ci : 
 
 ![pastedImage_0](https://user-images.githubusercontent.com/94830560/193942205-252719e5-e3f8-42c1-9d36-f2f623ae49fd.png)
 
@@ -54,13 +56,14 @@ Après l'installation et le rebooté vous devriez voir un écran ressemblant à 
 
 ---
 
-[IMAGE ECRAN VM]
 
 En tapant l'adresse IP donnée dans un navigateur web vous aurez accès au client web permettant de piloter l'hyperviseur. Nous verrons cela au prochain point.
 
 En pressant ``F12`` vous pouvez redémarrer ou éteindre l'hyperviseur. Avec ``F2`` vous avez accès à la configuration réseau de l'hyperviseur, aux logs, aux outils de troubleshooting et d'autres configurations diverses.
 
-[IMAGE F2]
+<img width="1021" alt="Capture d’écran 2022-10-05 à 00 40 03" src="https://user-images.githubusercontent.com/94830560/193943905-71383e98-695f-4b4a-9020-b8ccb7fbd700.png">
+
+
 
 ## 3. Le client web ESXi
 Vous pouvez accéder au client ESXi depuis votre navigateur web en tapant l'IP affichée sur votre hyperviseur de type 2. C'est d'ailleurs la seule manière d'y accéder avec la version gratuite d'essai. Connectez-vous en utilisateur root avec le mot de passe que vous avez configuré plus tôt et vous accéderez au panel de contrôle.
