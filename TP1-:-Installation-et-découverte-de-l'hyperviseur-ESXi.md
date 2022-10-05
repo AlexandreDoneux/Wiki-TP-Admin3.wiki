@@ -25,8 +25,11 @@ Il existe deux types d'hyperviseurs :
 
 ESXi est un hyperviseur de type 1. Mais pour ce premier TP de découverte nous allons le mettre en place sur l'OS de notre ordinateur. Nous l'utiliserons par la suite véritablement comme "bare metal".
 
-[DESSIN DE DIFFÉRENCES]
+![TP1vsTP](https://user-images.githubusercontent.com/94830560/194037176-c9ff5650-79ae-480c-97b2-8946a3f88526.png)
 
+- Premier TP : comme expliqué nous allons mettre ESXi sur l'OS de notre ordinateur à l'aide d'un hyperviseur de type 2. On aura alors plusieurs VM dedans.
+- Utilisation classique "bare metal" : ESXi est mis directement sur le hardware de la machine. C'est l'OS de la machine.
+- Prochains TP : Nous allons sur un premier ESXi mettre un second ESXi ainsi qu'une VM supplémentaire. Le second ESXi sera utilisé pour créer toutes nos VM. La VM se trouvant sur le premier ESXi sera un FreeNAS utilisé pour stocker des données partagées du deuxième ESXi.
 
 ## 2. Installation d'ESXi
 Nous allons ce TP installer ESXi sur notre OS et non directement en "bare metal" sur notre matériel. Il ne sera pas l'OS de base de notre machine. Nous créerons l'hyperviseur ESXi sur notre hyperviseur de type 2 (VM workstation ou fusion par exemple).
@@ -72,9 +75,18 @@ Vous pouvez accéder au client ESXi depuis votre navigateur web en tapant l'IP a
 
 <img width="1274" alt="Capture d’écran 2022-10-05 à 00 43 07" src="https://user-images.githubusercontent.com/94830560/193944096-6d2d948b-38fd-4b19-902c-28d06e8e1a19.png">
 
-Vous pouvez y voir l'ensemble des informations concernant votre hôte (hyperviseur ESXi) ainsi que des menus pour gérer les machines virtuelles, les datastores (stockages persistants de données) et les réseaux permettant la communication entre les différentes VM.
+Vous pouvez y voir l'ensemble des informations concernant votre hôte (hyperviseur ESXi) ainsi que des menus pour gérer les machines virtuelles, les datastores (stockages persistants de données) et les réseaux permettant la communication entre les différentes VM. On peut notamment voir la mémoire, le stockage et l'utilisation du CPU de l'hôte. On peut aussi y voir le type de CPU, les paramètres réseaux, etc.
 
 ## 4. Réseau voulu
+
+Pour ce premier TP nous devons avoir deux VM se trouvant dans deux groupes de ports (VLAN) différents. L'une d'elle joue le rôle de serveur web tandis que l'autre joue le rôle de client et doit pouvoir accéder au site web hébergé sur la première. Une troisième VM servira de routeur pour pouvoir acheminer le traffic entre les groupes de ports et permettre un accès à internet.
+
+![réseau TP1_1](https://user-images.githubusercontent.com/94830560/194044014-c4b1006e-e744-42d2-b1ce-78cab1397c21.png)
+
+![réseau TP1_2](https://user-images.githubusercontent.com/94830560/194044036-f5b838da-4c55-42e3-9966-93cadce7c89f.png)
+
+Au niveau de ESXi nous aurons donc trois machines virtuelles et un switch virtuel qui gère les communications entre-elles. Les VM client et web ont chacun une interface réseau dans leur groupe de ports respectif. La VM servant de routeur à une interface dans chaque VLAN (10 et 20) pour pouvoir communiquer avec les autres VM et gérer le trafique inter-VLAN. Elle possède également une interface réseau dans le VLAN 0 pour pouvoir accéder à internet.
+
 
 ## 5. Création des différentes VM
 
