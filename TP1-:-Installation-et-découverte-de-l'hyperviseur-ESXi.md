@@ -90,7 +90,71 @@ Au niveau de ESXi nous aurons donc trois machines virtuelles et un switch virtue
 
 ## 5. Création des différentes VM
 
+Nous allons créer les différentes VM mais n'allons pas tout de suite les mettre dans leur VLANs respectifs. Nous allons d'abord les mettre dans le VLAN 0 pour leur permettre d'avoir accès à internet et d'installer les différents packages nécessaires. Nous allons créer des VM CentOS 7.
+
+Commencez par télécharger l'image .iso CentOS 7 disponible sur [le site officiel](https://www.centos.org/download/) et déplacez la dans le datastore1, créé de base par ESXi. Vu que les trois VM sont très similaires la meilleur manière de faire est de créer une VM, la préparer et ensuite la cloner. De cette manière seul les différences entre VM seront stockées et pas les VM en entier. Mais cette possibilité n'était pas disponible pour moi. 
+
+### Créez une nouvelle machine virtuelle
+
+Dans le menu "Machines virtuelles", vous allez cliquer sur "Créer/enregistrer une machine virtuelle". Choisissez "Créer une machine virtuelle" et continuez. Choisissez ensuite un nom, indiquez comme famille de système d'exploitation "Linux" et comme version "CetnOS 7". Sur l'écran d'après sélectionnez le datastore dans lequel vous voulez stocker la VM. Sur l'avant dernier écran on peut modifier la mémoire, taille de la VM, adaptateurs réseaux, etc.
+
+Choisissez les paramètres vous convenant et pour l'adaptateur réseau sélectionnez le groupe de ports créé par défaut (c'est le seul). Pour "lester CD/DVD" choisissez "fichier ISO banque de données" et sélectionnez l'image .iso centOS 7 téléchargée plus tôt. La dernière page fait un récapitulatif des différents paramètres de créations. Vous pouvez ensuite terminer la création.
+
+### Installation
+
+Lancez la machine que vous venez de créer et éffectuez l mise en place classique d'un OS. Faites encore une fois bien attention au type de clavier sélectionné lorsque vous introduisez le mot de passe root. Cette étape peut prendre un peut de temps. une fois le rebooté terminé vous pourrez vous connecter avec le login root.
+
+
+Vous pouvez modifier le type de clavier en console avec la commande : 
+```
+localectl set-keymap [*clavier*]
+```
+Vous pouvez voir l'ensemble des claviers disponibles avec : 
+```
+localectl list-keymaps
+```
+
+### Configuration adresses IP temporaires
+
+En tapant la commande ``nmtui``vous aurez accès à la configuration réseau de la machine. Nous allons mettre une adresse IP temporaire pour permettre à la machine d'installer les divers paquets intéressant pour la suite (ex : bind-utils, net-tools, nano, ...). Sélectionnez "Edit a configuration", positionnez-vous sur la configuration souhaitez (la seule) et sélectionnez "Edit ...". Vous arriverez sur un panneau de configuration. 
+
+1. Pour "IPv4 configuration" sélectionnez "Manuel" et sélectionnez "Show"
+2. Insérez une adresse IP (ex : 192.168.0.1, 192.168.0.2, ...)
+3. Insérez comme passerelle par défaut la passerelle de la machine hôte (visible facilement sur le panneau de contrôle de l'hôte)
+4. Insérez comme DNS ``1.1.1.1``
+5. Sélectionnez "Automatically connect"
+
+Vous pouvez ensuite quitter le mode de configuration réseau et raffraichir la configuration avec la commande ``systemctl restart network``. Vérifiez la connectivité avec ``ping 1.1.1.1``.
+
+### Installation de paquets
+
+Commencez par faire une mise à jour de tous les paquets présents : 
+```
+yum upgrade
+```
+> Différence entre ``yum upgrade``et ``yum update`` : update mets à jour les paquets. upgrade fait la même chose mais supprime également les paquets obsolètes.
+
+Faites ensuite plusieurs hum Install de paquets intéressants permettant notamment d'utiliser les commandes ifconfig, dig, traceront, nano, etc. : 
+```
+yum install net-tools
+yum install bind-utils
+yum install traceroute
+yum install nano
+```
+
+Pour la VM web vous devez également installer ``httpd``, et pour la VM client vous devez installer ``lynx`` en plus, un browser web.
+
+### Lancement service web sur la VM web
+
+Pour mettre en place le site web vous devrez sur la VM web taper la commande : 
+```
+systemctl start httpd
+```
+Vous pouvez vérifier le bon fonctionnement en essayant d'y atteindre avec le web browser lynx depuis la VM client.
+
 ## 6. Configurations des VLANs
+
+Déplaçons les VM dans les différents groupes de ports. Commencez d'abord par créer les nouveaux groupes de ports dans le menu "Mise en réseau" dans l'onglet "groupes de ports".
 
 ## 7. Conclusion
 
