@@ -4,12 +4,12 @@ réalisé par : _Alexandre Doneux, 4 Octobre 2022_
 
 ## Table des matières
 
-1. Introduction (hyperviseur ? c'est quoi?)
-2. Installation ESXi, configuration de base (explication problème partitions)
-3. Client web ESXi (différentes parties)
-4. Réseau voulu (ce que demande le TP)
-5. Création des différentes VM (téléchargement .osi, tous dans vlan 0, IP de base? , téléchargement des paquets, ...)
-6. Configuration vlans (vswitch, IP correctes (nouvelles gateways, IP, VM routeur, ...)
+1. Introduction 
+2. Installation ESXi, configuration de base 
+3. Client web ESXi 
+4. Réseau voulu 
+5. Création des différentes VM 
+6. Configuration vlans 
 7. Conclusion, ce qui ne fonctionne pas (+ preuves)
 8. Bibliographie 
 
@@ -98,7 +98,12 @@ Commencez par télécharger l'image .iso CentOS 7 disponible sur [le site offici
 
 Dans le menu "Machines virtuelles", vous allez cliquer sur "Créer/enregistrer une machine virtuelle". Choisissez "Créer une machine virtuelle" et continuez. Choisissez ensuite un nom, indiquez comme famille de système d'exploitation "Linux" et comme version "CetnOS 7". Sur l'écran d'après sélectionnez le datastore dans lequel vous voulez stocker la VM. Sur l'avant dernier écran on peut modifier la mémoire, taille de la VM, adaptateurs réseaux, etc.
 
-Choisissez les paramètres vous convenant et pour l'adaptateur réseau sélectionnez le groupe de ports créé par défaut (c'est le seul). Pour "lester CD/DVD" choisissez "fichier ISO banque de données" et sélectionnez l'image .iso centOS 7 téléchargée plus tôt. La dernière page fait un récapitulatif des différents paramètres de créations. Vous pouvez ensuite terminer la création.
+<img width="934" alt="Capture d’écran 2022-10-06 à 00 10 50" src="https://user-images.githubusercontent.com/94830560/194177827-7318e3e0-822d-4332-90a5-8d0aa2165108.png">
+
+
+Choisissez les paramètres vous convenant et pour l'adaptateur réseau sélectionnez le groupe de ports créé par défaut (c'est le seul). Pour "lester CD/DVD" choisissez "fichier ISO banque de données" et sélectionnez l'image .iso centOS 7 téléchargée plus tôt. La dernière page fait un récapitulatif des différents paramètres de créations. Vous pouvez ensuite terminer la création. 
+
+<img width="939" alt="Capture d’écran 2022-10-06 à 00 17 18" src="https://user-images.githubusercontent.com/94830560/194177836-4a77781d-1f2e-4161-9e28-821262b81436.png">
 
 ### Installation
 
@@ -107,7 +112,7 @@ Lancez la machine que vous venez de créer et éffectuez l mise en place classiq
 
 Vous pouvez modifier le type de clavier en console avec la commande : 
 ```
-localectl set-keymap [*clavier*]
+localectl set-keymap [clavier]
 ```
 Vous pouvez voir l'ensemble des claviers disponibles avec : 
 ```
@@ -118,11 +123,19 @@ localectl list-keymaps
 
 En tapant la commande ``nmtui``vous aurez accès à la configuration réseau de la machine. Nous allons mettre une adresse IP temporaire pour permettre à la machine d'installer les divers paquets intéressant pour la suite (ex : bind-utils, net-tools, nano, ...). Sélectionnez "Edit a configuration", positionnez-vous sur la configuration souhaitez (la seule) et sélectionnez "Edit ...". Vous arriverez sur un panneau de configuration. 
 
+<img width="799" alt="Capture d’écran 2022-10-06 à 00 23 57" src="https://user-images.githubusercontent.com/94830560/194177912-cdf59da1-fe3e-48e4-bae6-55e583596841.png">
+
+<img width="802" alt="Capture d’écran 2022-10-06 à 00 25 49" src="https://user-images.githubusercontent.com/94830560/194177923-c42dd374-d271-455f-9d93-fb8851bbd428.png">
+
+
 1. Pour "IPv4 configuration" sélectionnez "Manuel" et sélectionnez "Show"
 2. Insérez une adresse IP (ex : 192.168.0.1, 192.168.0.2, ...)
 3. Insérez comme passerelle par défaut la passerelle de la machine hôte (visible facilement sur le panneau de contrôle de l'hôte)
 4. Insérez comme DNS ``1.1.1.1``
 5. Sélectionnez "Automatically connect"
+
+<img width="802" alt="Capture d’écran 2022-10-06 à 00 31 38" src="https://user-images.githubusercontent.com/94830560/194177938-8e05988a-bf0f-4360-aa77-265a2e90e6c4.png">
+
 
 Vous pouvez ensuite quitter le mode de configuration réseau et raffraichir la configuration avec la commande ``systemctl restart network``. Vérifiez la connectivité avec ``ping 1.1.1.1``.
 
@@ -154,7 +167,13 @@ Vous pouvez vérifier le bon fonctionnement en essayant d'y atteindre avec le we
 
 ## 6. Configurations des VLANs
 
-Déplaçons les VM dans les différents groupes de ports. Commencez d'abord par créer les nouveaux groupes de ports dans le menu "Mise en réseau" dans l'onglet "groupes de ports".
+Déplaçons les VM dans les différents groupes de ports. Commencez d'abord par créer les nouveaux groupes de ports dans le menu "Mise en réseau" dans l'onglet "groupes de ports". ....
+
++ création interface réseau VM routeur
+
++ changement d'adresses IP
+
++ changements vswitch
 
 ## 7. Conclusion
 
