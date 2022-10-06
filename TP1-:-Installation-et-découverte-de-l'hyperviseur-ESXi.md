@@ -17,7 +17,7 @@ réalisé par : _Alexandre Doneux, 4 Octobre 2022_
 
 Ce TP avait pour but de nous initier à l'hyperviseur ESXi, appartenant à la suite vsphere développé par VMware. Comprenons d'abord ce qu'est un hyperviseur.
 
-> Un hyperviseur est un outil de virtualisation qui permet à plusieurs systèmes d'exploitation (OS) de fonctionner simultanément sur une même machine physique. [****]
+> Un hyperviseur est un outil de virtualisation qui permet à plusieurs systèmes d'exploitation (OS) de fonctionner simultanément sur une même machine physique. [[1,2](https://github.com/AlexandreDoneux/Wiki-TP-Admin3/wiki/TP1-:-Installation-et-découverte-de-l'hyperviseur-ESXi#Bibliographie)]
 
 Il existe deux types d'hyperviseurs : 
 - type 1 (bare metal) : caractérisé par le fait qu'il est directement installé sur la couche hardware de la machine hôte. Il perds directement le contrôle du matériel.
