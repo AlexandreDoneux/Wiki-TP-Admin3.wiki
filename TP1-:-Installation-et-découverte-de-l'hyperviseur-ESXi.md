@@ -61,7 +61,7 @@ En pressant ``F12`` vous pouvez redémarrer ou éteindre l'hyperviseur. Avec ``F
 
 ![pastedImage_0](https://user-images.githubusercontent.com/94830560/193942205-252719e5-e3f8-42c1-9d36-f2f623ae49fd.png)
 
-[*****]
+[[7](https://github.com/AlexandreDoneux/Wiki-TP-Admin3/wiki/TP1-:-Installation-et-découverte-de-l'hyperviseur-ESXi#Bibliographie)]
 
 
 *__Solution__* : Pour modifier la taille de la partition VMFSL créée au boot de ESXi on va interroger le boot initial et modifier le paramètre systemMediaSize en tapant ``systemMediaSize=min``. Cela forcera ESXi à créer la partition VMFSL avec une taille de 32 Go.
