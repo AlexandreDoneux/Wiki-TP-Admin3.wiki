@@ -10,7 +10,7 @@ réalisé par : _Alexandre Doneux, 4 Octobre 2022_
 4. Réseau voulu 
 5. Création des différentes VM 
 6. Configuration vlans 
-7. Conclusion, ce qui ne fonctionne pas (+ preuves)
+7. Conclusion
 8. Bibliographie 
 
 ## 1. Introduction
@@ -65,7 +65,7 @@ En pressant ``F12`` vous pouvez redémarrer ou éteindre l'hyperviseur. Avec ``F
 
 
 *__Solution__* : Pour modifier la taille de la partition VMFSL créée au boot de ESXi on va interroger le boot initial et modifier le paramètre systemMediaSize en tapant ``systemMediaSize=min``. Cela forcera ESXi à créer la partition VMFSL avec une taille de 32 Go.
-
+[[4,5,6](https://github.com/AlexandreDoneux/Wiki-TP-Admin3/wiki/TP1-:-Installation-et-découverte-de-l'hyperviseur-ESXi#Bibliographie)]
 ---
 
 ## 3. Le client web ESXi
