@@ -167,15 +167,38 @@ Vous pouvez vérifier le bon fonctionnement en essayant d'y atteindre avec le we
 
 ## 6. Configurations des VLANs
 
-Déplaçons les VM dans les différents groupes de ports. Commencez d'abord par créer les nouveaux groupes de ports dans le menu "Mise en réseau" dans l'onglet "groupes de ports". ....
+Déplaçons les VM dans les différents groupes de ports. Commencez d'abord par créer les nouveaux groupes de ports dans le menu "Mise en réseau" dans l'onglet "groupes de ports". Donnez un nom, un ID de VLAN (numéro de VLAN) ainsi que le switch virtuel qui gèrera la communication de ce VLAN. Utilisez le plan créé par défaut, vSwitch0. On va créer les VLAN 10 et 20. Le premier utilisera la plage d'adresses 192.168.10.0/24 et le second 192.168.20.0/24.
 
-+ création interface réseau VM routeur
+Rendez vous ensuite dans les paramètres des VM client et web. Changez leur adaptateur réseau de VLAN, VLAN 10 pour la VM client et VLAN 20 pour la VM web. Dans le cas de la VM servant de routeur on va garder l'adaptateur réseau dans le VLAN 0 pour qu'il garde un accès à internet. On va aussi lui ajouter deux adaptateurs réseau. Un qu'on mettra dans le VLAN 10 et l'autre dans le VLAN 20. De cette manière la VM routeur aura accès à internet, au VLAN 10 et au VLAN 20. Il pourra gérer la communication inter-VLAN. 
 
-+ changement d'adresses IP
+<img width="187" alt="Capture d’écran 2022-10-07 à 00 33 00" src="https://user-images.githubusercontent.com/94830560/194430743-58834e73-702b-4591-a353-b21506a8f2d7.png">
 
-+ changements vswitch
+On va ensuite modifier les adresses IP des connexions/interfaces des VM avec ``nmtui`` : 
+- 192.168.10.2 pour la VM client
+- 192.168.20.2 pour la VM web
+- 192.168.10.1, 192.168.20.1 et 192.168.0.1 pour la VM routeur (chacune représente une interface sur un VLAN)
+
+![réseau TP1_2](https://user-images.githubusercontent.com/94830560/194431886-45b62167-9e53-42b2-9d48-3e2c641e8a68.png)
+
+Pour les gateway des VM client et web utilisez les IP des interfaces routeur dans le VLAN correspondant (192.168.10.1 et 192.168.20.1). Pour les gateway des interfaces de la VM routeur mettez l'adresse IP de la gateway de l'hôte. N'oubliez pas de mettre jour le réseau avec ``systemctl restart network``.
+
 
 ## 7. Conclusion
 
+Malgré plusieurs heures passées à essayer de comprendre pourquoi, je n'ai aucune connexion entre VLAN et aucune connexion internet depuis la VM client et la VM web. J'ai pourtant bien une connexion de la VM routeur vers internet. Le problème semble être au niveau de la connexion entre une VM et l'interface de la VM routeur correspondant (Pas de connexion entre 192.168.20.2 et 192.168.20.1). Pourtant j'ai bien les routes dans la table de routage. 
+
+<img width="633" alt="Capture d’écran 2022-10-07 à 01 06 59" src="https://user-images.githubusercontent.com/94830560/194434473-8b94b540-7b7f-4faa-982e-93ed13cf91c7.png">
+
 # Bibliographie
+
+| N°  | Auteur | Date de rédaction | Date de consultation | Titre | Lien | 
+|---|---|---|---|---|---|
+| 1 |Écrit et vérifié par la communauté|12 Février 2022| 4 Octobre 2022 | Wikipedia - Hyperviseur | https://fr.wikipedia.org/w/index.php?title=Hyperviseur&oldid=190771446 |
+| 2 |Compufirst - Alix| - | 4 Octobre 2022 | Qu'est-ce qu'est un hyperviseur | https://www.compufirst.com/compufirst-lab/serveur/qu-est-ce-qu-un-hyperviseur/main.do?appTreeId=45692 |
+| 3 |Mustbegeek - Bipin |24 Aout 2012| 4 Octobre 2022 | Difference between vSphere, ESXi and vCenter | https://www.mustbegeek.com/difference-between-vsphere-esxi-and-vcenter/ |
+| 4 |William Lam|5 Février 2020| 4 Octobre 2022 | Changing the default size of the ESX-OSData volume in ESXi 7.0 | https://williamlam.com/2020/05/changing-the-default-size-of-the-esx-osdata-volume-in-esxi-7-0.html |
+| 5 |Documentation VMware|4 Mai 2022| 4 Octobre 2022 | ESXi System Storage Overview | https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.esxi.upgrade.doc/GUID-474D003B-C6FB-465D-BC1B-5FD30F8E2209.html |
+| 6 |Documentation VMware|16 Février 2021| 4 Octobre 2022 | Enter Boot Options to Start an Installation or Upgrade Script | https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.esxi.upgrade.doc/GUID-A33C4CAB-18EE-4C8C-A55D-8AD7E8042BFA.html |
+| 7 |VMwareCommunities - Chris_Redz|29 Avril 2020| 4 Octobre 2022 | - | https://communities.vmware.com/t5/ESXi-Discussions/VMFSL-partition-taking-50-of-disk-space/m-p/2303596 |
+| 8 |Documentation VMware|31 Mai 2022| 4 Octobre 2019 | Clone a Virtual Machine in the vSphere Clien | https://docs.vmware.com/en/VMware-vSphere/6.0/com.vmware.vsphere.hostclient.doc/GUID-5C504B67-CDB3-42FC-8B3B-737201A725DD.html|
 
