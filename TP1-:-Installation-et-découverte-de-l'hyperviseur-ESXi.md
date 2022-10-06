@@ -118,6 +118,7 @@ Vous pouvez voir l'ensemble des claviers disponibles avec :
 ```
 localectl list-keymaps
 ```
+[[9](https://github.com/AlexandreDoneux/Wiki-TP-Admin3/wiki/TP1-:-Installation-et-découverte-de-l'hyperviseur-ESXi#Bibliographie)]
 
 ### Configuration adresses IP temporaires
 
@@ -201,4 +202,4 @@ Malgré plusieurs heures passées à essayer de comprendre pourquoi, je n'ai auc
 | 6 |Documentation VMware|16 Février 2021| 4 Octobre 2022 | Enter Boot Options to Start an Installation or Upgrade Script | https://docs.vmware.com/en/VMware-vSphere/7.0/com.vmware.esxi.upgrade.doc/GUID-A33C4CAB-18EE-4C8C-A55D-8AD7E8042BFA.html |
 | 7 |VMwareCommunities - Chris_Redz|29 Avril 2020| 4 Octobre 2022 | - | https://communities.vmware.com/t5/ESXi-Discussions/VMFSL-partition-taking-50-of-disk-space/m-p/2303596 |
 | 8 |Documentation VMware|31 Mai 2022| 4 Octobre 2019 | Clone a Virtual Machine in the vSphere Clien | https://docs.vmware.com/en/VMware-vSphere/6.0/com.vmware.vsphere.hostclient.doc/GUID-5C504B67-CDB3-42FC-8B3B-737201A725DD.html|
-
+| 9 |Linuxconfig.org|6 Juillet| 4 Octobre 2019 | How to change system keyboard keymap layout on CentOS 7 Linux | https://linuxconfig.org/how-to-change-system-keyboard-keymap-layout-on-centos-7-linux|
