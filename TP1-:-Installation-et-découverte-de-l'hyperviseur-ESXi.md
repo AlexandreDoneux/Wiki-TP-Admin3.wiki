@@ -102,7 +102,7 @@ Dans le menu "Machines virtuelles", vous allez cliquer sur "Créer/enregistrer u
 <img width="934" alt="Capture d’écran 2022-10-06 à 00 10 50" src="https://user-images.githubusercontent.com/94830560/194177827-7318e3e0-822d-4332-90a5-8d0aa2165108.png">
 
 
-Choisissez les paramètres vous convenant et pour l'adaptateur réseau sélectionnez le groupe de ports créé par défaut (c'est le seul). Pour "lester CD/DVD" choisissez "fichier ISO banque de données" et sélectionnez l'image .iso centOS 7 téléchargée plus tôt. La dernière page fait un récapitulatif des différents paramètres de créations. Vous pouvez ensuite terminer la création. 
+Choisissez les paramètres vous convenant et pour l'adaptateur réseau sélectionnez le groupe de ports créé par défaut (c'est le seul). Pour "lecteur CD/DVD" choisissez "fichier ISO banque de données" et sélectionnez l'image .iso centOS 7 téléchargée plus tôt. La dernière page fait un récapitulatif des différents paramètres de créations. Vous pouvez ensuite terminer la création. 
 
 <img width="939" alt="Capture d’écran 2022-10-06 à 00 17 18" src="https://user-images.githubusercontent.com/94830560/194177836-4a77781d-1f2e-4161-9e28-821262b81436.png">
 
