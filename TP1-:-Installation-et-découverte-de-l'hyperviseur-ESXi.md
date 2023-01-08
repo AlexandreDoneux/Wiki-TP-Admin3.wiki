@@ -97,7 +97,7 @@ Commencez par télécharger l'image .iso CentOS 7 disponible sur [le site offici
 
 ### Créez une nouvelle machine virtuelle
 
-Dans le menu "Machines virtuelles", vous allez cliquer sur "Créer/enregistrer une machine virtuelle". Choisissez "Créer une machine virtuelle" et continuez. Choisissez ensuite un nom, indiquez comme famille de système d'exploitation "Linux" et comme version "CetnOS 7". Sur l'écran d'après sélectionnez le datastore dans lequel vous voulez stocker la VM. Sur l'avant dernier écran on peut modifier la mémoire, taille de la VM, adaptateurs réseaux, etc.
+Dans le menu "Machines virtuelles", vous allez cliquer sur "Créer/enregistrer une machine virtuelle". Choisissez "Créer une machine virtuelle" et continuez. Choisissez ensuite un nom, indiquez comme famille de système d'exploitation "Linux" et comme version "CentOS 7". Sur l'écran d'après sélectionnez le datastore dans lequel vous voulez stocker la VM. Sur l'avant dernier écran on peut modifier la mémoire, taille de la VM, adaptateurs réseaux, etc.
 
 <img width="934" alt="Capture d’écran 2022-10-06 à 00 10 50" src="https://user-images.githubusercontent.com/94830560/194177827-7318e3e0-822d-4332-90a5-8d0aa2165108.png">
 
