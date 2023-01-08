@@ -169,7 +169,7 @@ Vous pouvez vérifier le bon fonctionnement en essayant d'y atteindre avec le we
 
 ## 6. Configurations des VLANs
 
-Déplaçons les VM dans les différents groupes de ports. Commencez d'abord par créer les nouveaux groupes de ports dans le menu "Mise en réseau" dans l'onglet "groupes de ports". Donnez un nom, un ID de VLAN (numéro de VLAN) ainsi que le switch virtuel qui gèrera la communication de ce VLAN. Utilisez le plan créé par défaut, vSwitch0. On va créer les VLAN 10 et 20. Le premier utilisera la plage d'adresses 192.168.10.0/24 et le second 192.168.20.0/24.
+Déplaçons les VM dans les différents groupes de ports. Commencez d'abord par créer les nouveaux groupes de ports dans le menu "Mise en réseau" dans l'onglet "groupes de ports". Donnez un nom, un ID de VLAN (numéro de VLAN) ainsi que le switch virtuel qui gèrera la communication de ce VLAN. Utilisez le switch créé par défaut, vSwitch0. On va créer les VLAN 10 et 20. Le premier utilisera la plage d'adresses 192.168.10.0/24 et le second 192.168.20.0/24.
 
 Rendez vous ensuite dans les paramètres des VM client et web. Changez leur adaptateur réseau de VLAN, VLAN 10 pour la VM client et VLAN 20 pour la VM web. Dans le cas de la VM servant de routeur on va garder l'adaptateur réseau dans le VLAN 0 pour qu'il garde un accès à internet. On va aussi lui ajouter deux adaptateurs réseau. Un qu'on mettra dans le VLAN 10 et l'autre dans le VLAN 20. De cette manière la VM routeur aura accès à internet, au VLAN 10 et au VLAN 20. Il pourra gérer la communication inter-VLAN. 
 
