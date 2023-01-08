@@ -43,7 +43,7 @@ La mise en place ce fait de manière assez classique au début. Vous devez défi
  Ce sera aussi le cas lors de la création des machines virtuelles sur l'ESX.
 ```
 
-Après l'installation et le rebooté vous devriez voir un écran ressemblant à : 
+Après l'installation et le reboot vous devriez voir un écran ressemblant à : 
 
 <img width="1025" alt="Capture d’écran 2022-10-05 à 00 39 20" src="https://user-images.githubusercontent.com/94830560/193943871-2c182701-6900-4ea5-a3cc-a585bca252f8.png">
 
